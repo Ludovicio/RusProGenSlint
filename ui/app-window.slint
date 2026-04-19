@@ -1,0 +1,73 @@
+import { Button, VerticalBox, HorizontalBox, Slider } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    in-out property <int> counter: 42;
+
+    in-out property <int> octaves: 4;
+
+    in property <image> lienzo;
+    callback request-increase-value();
+    callback request-decrease-value();
+
+    callback changed-octaves(int);
+
+    callback generar();
+    HorizontalBox {
+        VerticalBox {
+            alignment: start;
+            VerticalLayout {
+                Text {
+                    text: "octaves: \{root.octaves}";
+                }
+                Slider {
+                    height: 30px;
+                    minimum: 1;
+                    maximum: 10;
+                    value: root.octaves;
+                    changed(value) => {
+                        root.octaves = value;
+                        root.changed-octaves(value);
+                    }
+                }
+
+                Button {
+                    height: 30px;
+                    text: "Increase value";
+                    clicked => {
+                        root.request-increase-value();
+                    }
+                }
+
+                Button {
+                    height: 30px;
+                    text: "Decrease value";
+                    clicked => {
+                        root.request-decrease-value();
+                    }
+                }
+
+                Button {
+                    height: 30px;
+                    text: "Generar";
+                    clicked => {
+                        root.generar();
+                    }
+                }
+            }
+        }
+
+        VerticalBox {
+            Image {
+                source: @image-url("assets/bloque_256.png");
+                height: 5%;
+                image-rendering: pixelated;
+                image-fit: contain; // Controla cómo se ajusta (contain, cover, fill)
+            }
+            Image {
+                source: root.lienzo;
+                height: 90%;
+                image-fit: contain; // Controla cómo se ajusta (contain, cover, fill)
+            }
+        }
+    }
+}
